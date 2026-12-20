@@ -1,7 +1,7 @@
 namespace sql_odbc;
 
 import std;
-import .internal.core;
+import .internal.sql_odbc_core;
 
 struct DriverRegistry {
     count:   i64      = 0,
@@ -44,7 +44,7 @@ fn list_drivers(reg: DriverRegistry&, min_api: i64, need_tx: bool) -> DriverList
     var matched:  i64 = 0;
     var first_id: i64 = -1;
     for i in 0..reg.count {
-        if core::driver_matches(reg.api_ver[i], reg.tx_cap[i], min_api, need_tx) {
+        if sql_odbc_core::driver_matches(reg.api_ver[i], reg.tx_cap[i], min_api, need_tx) {
             if matched == 0 { first_id = reg.ids[i]; }
             matched += 1;
         }

@@ -1,4 +1,4 @@
-namespace core;
+namespace sql_odbc_core;
 
 import std;
 
