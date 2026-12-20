@@ -18,5 +18,17 @@ fn main() {
     assert(sql_odbc::register_driver(reg2, 30, 3, true));
     let r2 = sql_odbc::list_drivers(reg2, 3, true);
     assert(r2.ok && r2.first_id == 30 && reg.count == 2);
+    // diagnostic coverage
+    assert(sql_odbc::odbc_diagnostic(0) == "ok");
+    assert(sql_odbc::odbc_diagnostic(1) == "unsupported odbc api version");
+    assert(sql_odbc::odbc_diagnostic(2) == "no matching odbc driver");
+    assert(sql_odbc::odbc_diagnostic(99) == "driver registry full");
+    assert(sql_odbc::odbc_diagnostic(-1) == "driver registry full");
+    // edge coverage
+    let miss = sql_odbc::list_drivers(reg, 4, true);
+    assert(miss.ok);
+    var empty_reg = sql_odbc::DriverRegistry { .. };
+    let nomatch = sql_odbc::list_drivers(empty_reg, 3, true);
+    assert(!nomatch.ok && nomatch.rc == 2 && nomatch.matched == 0);
     print("E2E OK");
 }
