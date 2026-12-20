@@ -1,6 +1,6 @@
 # k-sql-odbc
 
-K0610 · 通用驱动接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0610 · 通用驱动接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 ODBC 驱动目录与能力筛选，校验驱动版本号与事务标志，按最低 API 版本与事务需求返回匹配驱动数。
 
@@ -11,7 +11,7 @@ ODBC 驱动目录与能力筛选，校验驱动版本号与事务标志，按最
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import sql_odbc;`：
 
 ```sh
-k add kense-labs/k-sql-odbc --version "^0.1.0"
+k add kense-labs/k-sql-odbc --version "^0.1.1"
 k lock
 k audit
 ```
